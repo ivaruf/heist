@@ -237,9 +237,13 @@ noscript p {
   width: min(860px, 100%);
 }
 
-/* One column of one width: everything in a card shares both edges. */
+/* One column of one width: everything in a card shares both edges.
+   minmax(0, 1fr) and not the implicit auto column, which grows to the widest
+   row's own minimum: on a 322px phone (2026-11-29) the language row pushed
+   the column, and everything in it, past the card's right edge. */
 .col {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
   justify-items: stretch;
   align-content: start;
@@ -685,6 +689,13 @@ h2 {
   border-radius: 2px;
   box-shadow: 0 0 0 1.5px var(--ink);
 }
+/* The flagged pills are centred, so their padding buys nothing but the
+   room "English" needs on a phone, standing up or on its side. */
+.lang-row .seg-btn {
+  gap: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
 .seg-btn span {
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1091,6 +1102,12 @@ h2 {
 
 /* A narrow phone: the board is two columns of smaller cards. */
 @media (max-width: 420px) {
+  /* "English" beside its flag lost its last letters at 390px and below; the
+     captions give up a little gutter for it, as they do sideways. */
+  .vol-row,
+  .lang-row {
+    --gutter: 5.2em;
+  }
   .jobs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
@@ -1100,6 +1117,21 @@ h2 {
   }
   .card {
     padding: 18px 16px 16px;
+  }
+}
+
+/* Under 360px wide (the owner's phone gives the page 322) even the trimmed
+   gutter leaves "English" no room beside its flag, so every caption stands
+   above its control and they still share one edge. */
+@media (max-width: 360px) {
+  .vol-row,
+  .lang-row {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+  .vol-row label,
+  .lang-row > span {
+    flex-basis: 100%;
   }
 }
 

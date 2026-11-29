@@ -25,7 +25,7 @@
 // All paths are RELATIVE: the game is served from /heist/ and is also framed
 // by the arcade from a sibling directory.
 
-const VERSION = 'v0.1.7'; // the safe forgives a dial that stops a couple of numbers past the click
+const VERSION = 'v0.1.8'; // the settings fit a 322px phone, and English keeps its last letters beside the flag
 const CACHE = `heist-${VERSION}`;
 
 // Every shipped file, of every lane (DESIGN.md §2). install blocks until all of
