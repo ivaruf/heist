@@ -18,15 +18,16 @@
  *     that click too, in BOTH directions. That is the tell: wiggle across a
  *     click — a true gate goes quiet when you turn the wrong way, a decoy
  *     does not. The jam hint teaches this once there are decoys.
- *   - Precision. Low difficulty forgives landing two numbers off the gate;
- *     difficulty 10 wants it exact.
+ *   - Precision. Low difficulty forgives landing four numbers off the gate;
+ *     difficulty 10 still forgives two, because a finger dragging round a
+ *     phone-sized dial overshoots by that much and "exact" was a lottery.
  * A turnaround only counts after a run of at least two numbers, so a jittery
  * finger does not set numbers by accident, and the notepad's ✕ (or
  * Backspace) clears it for free when you have lost the thread.
  *
  * DIFFICULTY (u = 0..1 over difficulty 1..10)
  *   numbers   2 (d1–3), 3 (d4–7), 4 (d8–10)
- *   tolerance ±2 at d1, ±1 mid, exact at d10
+ *   tolerance ±4 at d1, ±3 mid, ±2 at d10
  *   decoys    0 at d1–3, 1 at d4–5, 2 at d6–8, 3 at d9–10
  *
  * TIERS (DESIGN.md §4, cumulative — each tier keeps the ones below)
@@ -99,7 +100,7 @@ const cyc = (a, b) => {
 export function createDial(kit) {
   const { tier, rng, C } = kit;
   const n = 2 + Math.round(kit.u * 2);
-  const tol = Math.round((1 - kit.u) * 2);
+  const tol = 2 + Math.round((1 - kit.u) * 2); // a dragged dial overshoots; ±2 is about a fingertip
   const decoyCount = Math.max(0, Math.round(kit.u * 3.4 - 0.4));
 
   /* The gates: well apart from each other and from the resting 0, so the

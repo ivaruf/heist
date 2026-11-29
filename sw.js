@@ -25,7 +25,7 @@
 // All paths are RELATIVE: the game is served from /heist/ and is also framed
 // by the arcade from a sibling directory.
 
-const VERSION = 'v0.1.6'; // the drill falls silent on pause, give-up and restart, a mistake keeps still under reduced motion, the exit loads offline, and plainer Norwegian
+const VERSION = 'v0.1.7'; // the safe forgives a dial that stops a couple of numbers past the click
 const CACHE = `heist-${VERSION}`;
 
 // Every shipped file, of every lane (DESIGN.md §2). install blocks until all of

@@ -332,7 +332,8 @@ The four kinds:
   it (and arrow keys). The combination is 2–4 numbers (more with difficulty),
   alternating direction. Each gate gives a click as the dial passes it (§4
   table for how loud and how early). Stop on the number and reverse to set it;
-  the handle is tried when the last number is set — a wrong combination is a
+  the handle is tried when the last number is set — each number may be off by
+  ±4 (difficulty 1) down to ±2 (difficulty 10); a wrong combination is a
   mistake and resets the dial.
 - **`pins`** — the pin tumbler door lock. 3–7 pins; one binds at a time, in
   an order hidden from the player. Push a pin up to the shear line and
